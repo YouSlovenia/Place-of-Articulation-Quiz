@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epipharynx Quiz</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f7f9fc;
+    border-radius: 10px;
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+  }
+  .question {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #eef6fc;
+    border-radius: 8px;
+  }
+  .question p {
+    font-weight: bold;
+  }
+  button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #2980b9;
+  }
+  .explanation {
+    margin-top: 8px;
+    font-style: italic;
+    color: #2c3e50;
+  }
+</style>
+</head>
+<body>
+
+<h1>Epipharynx Quiz</h1>
+
+<form id="quizForm">
+  <div class="question">
+    <p>1. Which part of an insect’s anatomy does the epipharynx belong to?</p>
+    <input type="radio" name="q1" value="A"> A) Digestive system<br>
+    <input type="radio" name="q1" value="B"> B) Respiratory system<br>
+    <input type="radio" name="q1" value="C"> C) Mouthparts<br>
+    <input type="radio" name="q1" value="D"> D) Reproductive system<br>
+    <div class="explanation" id="exp1"></div>
+  </div>
+
+  <div class="question">
+    <p>2. True or False: The epipharynx is located on the dorsal side of the insect’s labrum.</p>
+    <input type="radio" name="q2" value="True"> True<br>
+    <input type="radio" name="q2" value="False"> False<br>
+    <div class="explanation" id="exp2"></div>
+  </div>
+
+  <div class="question">
+    <p>3. One of the main functions of the epipharynx is:</p>
+    <input type="radio" name="q3" value="A"> A) Digestion of solid food<br>
+    <input type="radio" name="q3" value="B"> B) Sensory detection of taste<br>
+    <input type="radio" name="q3" value="C"> C) Pumping blood<br>
+    <input type="radio" name="q3" value="D"> D) Producing pheromones<br>
+    <div class="explanation" id="exp3"></div>
+  </div>
+
+  <div class="question">
+    <p>4. Name one insect order in which the epipharynx is particularly well-developed.</p>
+    <input type="text" name="q4" placeholder="Your answer here"><br>
+    <div class="explanation" id="exp4"></div>
+  </div>
+
+  <div class="question">
+    <p>5. Which structure is closely associated with the epipharynx in the feeding process?</p>
+    <input type="radio" name="q5" value="A"> A) Labium<br>
+    <input type="radio" name="q5" value="B"> B) Mandibles<br>
+    <input type="radio" name="q5" value="C"> C) Maxillae<br>
+    <input type="radio" name="q5" value="D"> D) Spiracles<br>
+    <div class="explanation" id="exp5"></div>
+  </div>
+
+  <div class="question">
+    <p>6. True or False: The epipharynx is sometimes considered a modified part of the labrum.</p>
+    <input type="radio" name="q6" value="True"> True<br>
+    <input type="radio" name="q6" value="False"> False<br>
+    <div class="explanation" id="exp6"></div>
+  </div>
+
+  <div class="question">
+    <p>7. What type of sensory organs can sometimes be found on the epipharynx?</p>
+    <input type="text" name="q7" placeholder="Your answer here"><br>
+    <div class="explanation" id="exp7"></div>
+  </div>
+
+  <div class="question">
+    <p>8. The epipharynx can assist in manipulating food toward the:</p>
+    <input type="radio" name="q8" value="A"> A) Hindgut<br>
+    <input type="radio" name="q8" value="B"> B) Foregut<br>
+    <input type="radio" name="q8" value="C"> C) Midgut<br>
+    <input type="radio" name="q8" value="D"> D) Tracheae<br>
+    <div class="explanation" id="exp8"></div>
+  </div>
+
+  <div class="question">
+    <p>9. True or False: All insects have a highly developed epipharynx.</p>
+    <input type="radio" name="q9" value="True"> True<br>
+    <input type="radio" name="q9" value="False"> False<br>
+    <div class="explanation" id="exp9"></div>
+  </div>
+
+  <div class="question">
+    <p>10. Briefly explain why studying the epipharynx can be important for understanding insect feeding behavior.</p>
+    <input type="text" name="q10" placeholder="Your answer here"><br>
+    <div class="explanation" id="exp10"></div>
+  </div>
+
+  <button type="button" onclick="checkAnswers()">Submit Answers</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+const answers = {
+  q1: "C",
+  q2: "True",
+  q3: "B",
+  q4: ["Coleoptera", "Diptera", "Hemiptera"], // example valid orders
+  q5: "C",
+  q6: "True",
+  q7: ["sensilla", "sensory hairs", "taste organs"],
+  q8: "B",
+  q9: "False",
+  q10: ["understanding feeding behavior", "food manipulation", "taste detection"]
+};
+
+const explanations = {
+  q1: "Correct! The epipharynx is part of the insect mouthparts.",
+  q2: "True. It is located on the dorsal side of the labrum.",
+  q3: "The epipharynx is mainly involved in sensory detection, like taste.",
+  q4: "Orders like Coleoptera and Hemiptera often have a well-developed epipharynx.",
+  q5: "The epipharynx works closely with the maxillae during feeding.",
+  q6: "True. It can be considered a modified part of the labrum in some insects.",
+  q7: "Sensory organs like sensilla or taste hairs are sometimes present on the epipharynx.",
+  q8: "The epipharynx helps direct food toward the foregut.",
+  q9: "False. Not all insects have a highly developed epipharynx; it varies by species.",
+  q10: "Studying it helps understand feeding behavior, food manipulation, and taste detection."
+};
+
+function checkAnswers() {
+  let score = 0;
+  const form = document.getElementById('quizForm');
+
+  for (let q in answers) {
+    const expDiv = document.getElementById('exp' + q.slice(1));
+    expDiv.innerText = explanations[q];
+
+    let userAnswer = form.elements[q].value.trim();
+    if (Array.isArray(answers[q])) {
+      // For text inputs, check if answer includes any valid keyword
+      if (answers[q].some(a => userAnswer.toLowerCase().includes(a.toLowerCase()))) {
+        score++;
+      }
+    } else {
+      if (userAnswer === answers[q]) {
+        score++;
+      }
+    }
+  }
+
+  document.getElementById('result').innerText = `You scored ${score} out of 10!`;
+}
+</script>
+
+</body>
+</html>
